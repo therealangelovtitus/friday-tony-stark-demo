@@ -17,6 +17,15 @@ import logging
 import subprocess
 
 from dotenv import load_dotenv
+print("STEP 1")
+from livekit.plugins import google as lk_google
+print("STEP 2")
+from livekit.plugins import openai as lk_openai
+print("STEP 3")
+from livekit.plugins import sarvam
+print("STEP 4")
+from livekit.plugins import silero
+print("STEP 5")
 from livekit.agents import JobContext, WorkerOptions, cli
 from livekit.agents.voice import Agent, AgentSession
 from livekit.agents.llm import mcp
@@ -30,7 +39,7 @@ from livekit.plugins import google as lk_google, openai as lk_openai, sarvam, si
 
 STT_PROVIDER       = "sarvam"
 LLM_PROVIDER       = "gemini"
-TTS_PROVIDER       = "openai"
+TTS_PROVIDER       = "sarvam"
 
 GEMINI_LLM_MODEL   = "gemini-2.5-flash"
 OPENAI_LLM_MODEL   = "gpt-4o"
@@ -40,7 +49,7 @@ OPENAI_TTS_VOICE   = "nova"       # "nova" has a clean, confident female tone
 TTS_SPEED           = 1.15
 
 SARVAM_TTS_LANGUAGE = "en-IN"
-SARVAM_TTS_SPEAKER  = "rahul"
+SARVAM_TTS_SPEAKER = "shreya"
 
 # MCP server running on Windows host
 MCP_SERVER_PORT = 8000
@@ -151,7 +160,7 @@ Wrong: "The stock market performed positively with gains across major indices.
 load_dotenv()
 
 logger = logging.getLogger("friday-agent")
-logger.setLevel(logging.INFO)
+logger.setLevel(logging.DEBUG)
 
 
 # ---------------------------------------------------------------------------
